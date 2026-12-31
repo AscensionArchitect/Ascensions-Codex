@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Ascension Architect — Awakening the World one Soul at a time",
   description:
-    "Free books, the 13 Moon calendar, the Post-Awakening Integration Toolkit, the Discord sanctuary, and The Codex. Everything in one place.",
+    "Explore consciousness with free books and guides, The Doorways, and The Architect’s Circle, a free Discord community.",
   openGraph: {
     title: "Ascension Architect",
     description: "Awakening the World one Soul at a time.",
@@ -13,7 +13,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0a0908",
+  themeColor: "#f4f1eb",
   width: "device-width",
   initialScale: 1,
 };
@@ -21,7 +21,7 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body style={{ margin: 0, padding: 0, background: "#0a0908" }}>
+      <body style={{ margin: 0, padding: 0, background: "#f4f1eb" }}>
         {children}
       </body>
     </html>

@@ -620,7 +620,7 @@ export default function ArchitectsCodex() {
   
   // Discord live presence
   const [discordOnline, setDiscordOnline] = useState(null);
-  const [discordTotal] = useState(1847); // Hard-coded — Discord widget API doesn't expose total
+  const [discordTotal, setDiscordTotal] = useState(null);
   
   // Self-Inquiry state
   const [currentInquiry, setCurrentInquiry] = useState(null);
@@ -656,14 +656,13 @@ export default function ArchitectsCodex() {
       try {
         // Note: This is the Discord guild widget endpoint
         // Will only work if widget is enabled on the server
-        const res = await fetch('https://discord.com/api/guilds/widget.json?invite=5qZf8V8ms', {
+        const res = await fetch('https://discord.com/api/v10/invites/NMbRcZ2Peu?with_counts=true', {
           signal: AbortSignal.timeout(3000)
         });
         if (res.ok) {
           const data = await res.json();
-          if (data.presence_count !== undefined) {
-            setDiscordOnline(data.presence_count);
-          }
+          if (typeof data.approximate_presence_count === "number") setDiscordOnline(data.approximate_presence_count);
+          if (typeof data.approximate_member_count === "number") setDiscordTotal(data.approximate_member_count);
         }
       } catch (e) {
         // Silent fallback — widget disabled or CORS blocked
@@ -1390,7 +1389,7 @@ Speak naturally. Concise but meaningful (2-4 paragraphs). Reference user's data 
               animation: discordOnline !== null ? 'breathePulse 2s infinite' : 'none',
             }} />
             <span style={{color: palette.cream}}>
-              {discordOnline !== null ? `${discordOnline} online` : `${discordTotal}+ architects`}
+              {discordOnline !== null ? `${discordOnline} online` : 'Join the Circle'}
             </span>
           </button>
           <div style={{...styles.navTime, color: '#7a736a'}}>
@@ -1677,7 +1676,7 @@ Speak naturally. Concise but meaningful (2-4 paragraphs). Reference user's data 
               
               <div style={styles.sanctuaryContent}>
                 <div style={{...styles.sanctuaryEyebrow, color: palette.gold}}>DISCORD · LIVE</div>
-                <h3 style={{...styles.sanctuaryName, color: palette.cream}}>The Architects Sanctuary</h3>
+                <h3 style={{...styles.sanctuaryName, color: palette.cream}}>The Architect’s Circle</h3>
                 <p style={styles.sanctuaryDesc}>
                   A real-time gathering of people walking this path. Voice rooms. Daily reflections. 
                   Live discussions. The full presence of the field.
@@ -1685,7 +1684,7 @@ Speak naturally. Concise but meaningful (2-4 paragraphs). Reference user's data 
                 
                 <div style={styles.sanctuaryStats}>
                   <div style={styles.sanctuaryStat}>
-                    <div style={{...styles.sanctuaryStatVal, color: palette.gold}}>{discordTotal.toLocaleString()}+</div>
+                    <div style={{...styles.sanctuaryStatVal, color: palette.gold}}>{discordTotal === null ? "Open" : discordTotal.toLocaleString()}</div>
                     <div style={styles.sanctuaryStatLabel}>Architects</div>
                   </div>
                   <div style={styles.sanctuaryDivider} />
@@ -1695,9 +1694,9 @@ Speak naturally. Concise but meaningful (2-4 paragraphs). Reference user's data 
                         width: 10, height: 10, borderRadius: '50%', background: '#4ade80',
                         boxShadow: '0 0 12px #4ade80', animation: 'breathePulse 2s infinite'
                       }} />
-                      {discordOnline !== null ? discordOnline : 'Live'}
+                      {discordOnline !== null ? discordOnline : 'Join'}
                     </div>
-                    <div style={styles.sanctuaryStatLabel}>{discordOnline !== null ? 'Online now' : 'Active now'}</div>
+                    <div style={styles.sanctuaryStatLabel}>{discordOnline !== null ? 'Online now' : 'Community'}</div>
                   </div>
                   <div style={styles.sanctuaryDivider} />
                   <div style={styles.sanctuaryStat}>
@@ -1706,10 +1705,10 @@ Speak naturally. Concise but meaningful (2-4 paragraphs). Reference user's data 
                   </div>
                 </div>
                 
-                <a href="https://discord.gg/5qZf8V8ms" target="_blank" rel="noopener noreferrer"
+                <a href="https://discord.gg/NMbRcZ2Peu" target="_blank" rel="noopener noreferrer"
                   style={{...styles.sanctuaryBtn, color: palette.bg, background: palette.gold, borderColor: palette.gold}}
                   className="sanctuaryEnterBtn">
-                  Enter the Sanctuary →
+                  Join The Architect’s Circle →
                 </a>
               </div>
             </div>
@@ -2271,7 +2270,7 @@ Speak naturally. Concise but meaningful (2-4 paragraphs). Reference user's data 
       <footer style={styles.footer}>
         <div style={styles.footerOrnament}><span style={{color: `${palette.gold}66`}}>✦</span></div>
         <div style={styles.footerLinks}>
-          <a href="https://discord.gg/5qZf8V8ms" target="_blank" rel="noopener noreferrer"
+          <a href="https://discord.gg/NMbRcZ2Peu" target="_blank" rel="noopener noreferrer"
             style={{...styles.footerLink, color: '#7a736a'}} className="footerLinkBtn">Discord</a>
           <span style={styles.footerSep}>·</span>
           <a href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer"
